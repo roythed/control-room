@@ -1,0 +1,4 @@
+// Reads "number|text" lines from stdin and saves them as the English of cur.json
+const fs = require('fs'), L = require('./lib'), D = L.load(), C = JSON.parse(fs.readFileSync(__dirname + '/cur.json')), seen = new Set(), ph = s => (s.match(/\{\d+\}/g) || []).sort().join();
+for (const l of fs.readFileSync(0, 'utf8').split('\n')) { const m = /^(\d+)\|(.*)$/.exec(l); if (!m) { if (l.trim()) console.log('BAD LINE', l.slice(0, 80)); continue; } const k = C[m[1] - 1]; if (!k) { console.log('NO', m[1]); continue; } const v = m[2].replace(/\\n/g, '\n'); if (L.HEB.test(v)) console.log('HEBREW', m[1], v.slice(0, 60)); if (ph(k) !== ph(v)) console.log('VALUES', m[1], ph(k), ph(v)); D[k] = v; seen.add(+m[1]); }
+const no = C.map((_, i) => i + 1).filter(i => !seen.has(i)); fs.writeFileSync(__dirname + '/en.json', JSON.stringify(D, null, 0)); console.log('saved', seen.size, 'left', no.join(' ') || 'none', 'total', Object.keys(D).length);

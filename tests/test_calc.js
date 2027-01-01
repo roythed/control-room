@@ -1,0 +1,9 @@
+// Every equation the app can show, in every combination, recomputed independently
+global.window=global;require('../site/calc.js');let n=0,bad=[];
+const val=s=>{s=s.replace(/,/g,'').replace(/ ?(GB|MB\/s|MB|Mb|Mbps)\b/g,'').replace(/%/g,'').replace(/2([⁰¹²³⁴-⁹]+)/g,(_,e)=>'(2**'+[...e].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')+')').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').trim();if(!/^[\d\s.()*\/+\-]+$/.test(s))throw Error('?'+s);return eval(s)};
+const unit=(l,r)=>{const u=s=>(s.match(/GB|MB\/s|MB|Mbps|Mb/g)||[]);return [u(l),u(r)]};
+const chk=(l,r,w)=>{n++;const op=r[0]==='='?'=':r[0],a=val(l),b=val(r.slice(1));const ok=op==='='?Math.abs(a-b)<.0051*Math.max(1,1)||Math.abs(a-b)/Math.max(1,Math.abs(a))<1e-6:op==='<'?a<b:op==='≥'?a>=b:op==='≤'?a<=b:op==='>'?a>b:false;const U=unit(l,r);if(U[1][0]==='MB'&&U[0][0]==='GB'){if(Math.abs(a-b)>1e-9)bad.push(w+l+r)}else if(!ok)bad.push(w+' '+l+' '+r)};
+for(const [id,c] of Object.entries(CALC)){if(!c.q)continue;let vs=[{}];for(const i of c.in)vs=vs.flatMap(v=>i[2].map(x=>({...v,[i[0]]:x})));for(const v of vs){for(const s of c.s(v))chk(s[1],s[2],id+JSON.stringify(v));if(/undefined|NaN/.test(c.q(v)+c.r(v)+JSON.stringify(c.s(v))))bad.push(id+' text');if(process.argv[2])console.log(c.q(v),'→',c.r(v))}}
+global.STORY={prio:[],inv:[],talk:[]};require('../site/gen.js');const L=/(?:\d[\d,.]*|2[⁰¹²³⁴-⁹]+)%?(?: (?:GB|MB\/s|MB|Mbps|Mb))?(?: [×÷+−] (?:\d[\d,.]*\d|\d)%?(?: (?:GB|MB|Mbps|Mb))?)* (=|≤|>) (?:\d[\d,.]*\d|\d)%?/g;let g=0;
+for(const [ch,a] of Object.entries(GEN))for(const f of a)if(!f.rows)for(let k=0;k<150;k++){let q;try{q=f()}catch(e){bad.push(ch+' '+e.message);break}if(!Array.isArray(q))continue;for(const m of String(q[3]).matchAll(L)){const i=m[0].search(/[=≤>]/);g++;chk(m[0].slice(0,i),m[0].slice(i).replace(/([\d.]+)\.$/,'$1'),ch)}}
+console.log('equations',n,'of them in exercises',g,'wrong',bad.length,[...new Set(bad)].slice(0,8));

@@ -1,0 +1,7 @@
+* text=auto
+site/en/** linguist-generated=true
+site/bank.js linguist-generated=true
+site/vendor/** linguist-vendored=true
+*.pdf binary
+*.jpg binary
+*.png binary

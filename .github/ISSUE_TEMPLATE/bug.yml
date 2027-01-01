@@ -1,0 +1,14 @@
+name: Bug / תקלה
+description: Something does not work or looks wrong
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version and device / גרסה ומכשיר
+    validations: {required: true}
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and what happened / צעדים ומה קרה
+      description: A screenshot helps. Do not attach your progress file.
+    validations: {required: true}

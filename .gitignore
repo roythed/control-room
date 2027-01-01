@@ -1,0 +1,18 @@
+# Signing keys must never be committed
+*.pem
+*.jks
+*.p12
+*.keystore
+key.pass
+.env*
+!keys/update_pub.jwk
+
+node_modules/
+__pycache__/
+out*.docx
+*.apk
+*.zip
+Control Room - *
+booklet/
+*.docx
+site/data/
