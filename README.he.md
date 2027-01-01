@@ -6,7 +6,7 @@
 
 אפליקציית לימוד בעברית ובאנגלית לתפקידי התחלה ב-**NOC**, ב-**SOC** ובבדיקות חדירה. יש בה לומדות, מאגר ידע ותרגול מעשי, והכול רץ על המכשיר גם בלי אינטרנט.
 
-**[לפתיחת האפליקציה](https://roythed.github.io/control-room/)** · **[להורדה](#התקנה)**
+**[לפתיחת האפליקציה](https://roythed.github.io/control-room/)** · **[להורדה](https://roythed.github.io/control-room/#get)**
 
 | בית | מעבדה | מאגר ידע |
 |---|---|---|
@@ -22,22 +22,26 @@
 
 ## התקנה
 
-| מערכת | איך |
-|---|---|
-| אנדרואיד | [Control-Room.apk](https://roythed.github.io/control-room/downloads/Control-Room.apk) |
-| אייפון ואייפד | פותחים את [האפליקציה](https://roythed.github.io/control-room/) ב-Safari, לוחצים על שיתוף ואז "הוספה למסך הבית" |
-| כל מחשב, בלי התקנה | [פותחים את האפליקציה](https://roythed.github.io/control-room/), או מורידים עותק מקומי: [Control-Room-Browser.zip](https://roythed.github.io/control-room/downloads/Control-Room-Browser.zip) |
-| אפליקציות ל-Windows ול-Mac | נבנות עם `build_all.sh`, ראו [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) |
+את כל ההתקנות מורידים מ**[עמוד ההורדות](https://roythed.github.io/control-room/#get)** שבאפליקציה. מתחת לכל כפתור כתוב איך מתקינים.
 
-עוד קבצים: [קובץ העדכון החתום](https://roythed.github.io/control-room/downloads/update.json), ו[מדריך למשתמש](site/manual.pdf).
+| מערכת | מה מקבלים |
+|---|---|
+| Windows | ZIP עם Control Room.exe |
+| Mac (מעבד Apple או Intel) | ZIP עם האפליקציה |
+| אנדרואיד | [Control-Room.apk](https://roythed.github.io/control-room/downloads/Control-Room.apk) |
+| אייפון ואייפד | פותחים את [האפליקציה](https://roythed.github.io/control-room/) ב-Safari, שיתוף ואז "הוספה למסך הבית" |
+| דפדפן | [פותחים את האפליקציה](https://roythed.github.io/control-room/), או מורידים [עותק מקומי](https://roythed.github.io/control-room/downloads/Control-Room-Browser.zip) |
+
+הגרסאות ל-Windows ול-Mac לא חתומות בתעודת מפתח בתשלום, ולכן המערכת מציגה אזהרה בהפעלה הראשונה. אחרי ההתקנה האפליקציה מתעדכנת מהאתר. טביעת האצבע של קובץ העדכון, גרסה 41: `1605-EDAD-63E2-5EF1`. מדריך למשתמש: [עברית](site/manual.pdf), [אנגלית](site/en/manual.pdf).
 
 ## אבטחה ופרטיות
 
 - ההתקדמות נשמרת במכשיר, מוצפנת ב-AES-256-GCM עם מפתח שנגזר מהסיסמה. אין מעקב ואין איסוף נתונים.
 - העדכונים חתומים ב-ECDSA P-256. האפליקציה דוחה קובץ שהחתימה שלו לא מתאימה.
-- מדיניות אבטחת תוכן חוסמת גישה לרשת, חוץ משרתים שהפעלת בעצמך.
+- עותק מותקן בודק פעם ביום מול האתר של האפליקציה אם יש גרסה חדשה. הבדיקה לא שולחת מידע, ואפשר לכבות אותה.
+- מדיניות אבטחת תוכן חוסמת גישה לרשת, חוץ מהאתר של האפליקציה ומשרתים שהפעלת בעצמך.
 
-פרטים ודיווח על בעיה: [SECURITY.md](SECURITY.md).
+פרטים ודיווח על בעיה: [SECURITY.he.md](SECURITY.he.md).
 
 ## שימוש אחראי
 
@@ -45,6 +49,6 @@
 
 ## קרדיט ורישיון
 
-נוצר על ידי רועי דגני, ונבנה בשיחה עם Claude, עוזר ה-AI של Anthropic. כל הזכויות שמורות, ראו [LICENSE](LICENSE). פיתוח ובנייה: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). היסטוריית גרסאות: [CHANGELOG.md](CHANGELOG.md).
+נוצר על ידי רועי דגני, ונבנה בשיחה עם Claude, עוזר ה-AI של Anthropic. כל הזכויות שמורות, ראו [LICENSE.he.md](LICENSE.he.md). פיתוח ובנייה: [docs/DEVELOPMENT.he.md](docs/DEVELOPMENT.he.md). היסטוריית גרסאות: [CHANGELOG.he.md](CHANGELOG.he.md).
 
 </div>

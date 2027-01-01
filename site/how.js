@@ -37,7 +37,8 @@ crew: [['הצוות והחוקים', 'The team and the rules'], [['לחיצה ע
 profile: [['הפרופיל שלך', 'Your profile'], [['העלה תמונה, גרור אותה למקום ובחר גודל. אחר כך כתוב שם ולחץ "שמירת השם".', 'Upload a photo, drag it into place and choose a size. Then write a name and tap "Save name".'], ['מסגרות, צבעים וחפצים נפתחים עם ההתקדמות. לחיצה מפעילה אותם.', 'Frames, colors and items unlock as you progress. Tap to use them.']]],
 settings: [['הגדרות', 'Settings'], [['כל שינוי נשמר מיד. אין צורך ללחוץ על שמירה.', 'Every change is saved at once. There is no need to tap save.']]],
 account: [['חשבון ושמירה', 'Account and saving'], [['כדי לא לאבד התקדמות, צור פרופיל: "במכשיר הזה" עובד בלי אינטרנט, ו"בשרת" מסנכרן בין מכשירים.', 'To keep your progress, create a profile: "On this device" works without internet, and "On a server" syncs between devices.'], ['למעבר למכשיר אחר: "העברה בעזרת קובץ", ושם מורידים קובץ התקדמות.', 'To move to another device: "Transfer with a file", and download a progress file there.']]],
-update: [['עדכון', 'Updating'], [['הורד את קובץ העדכון מהשיחה ובחר אותו כאן.', 'Download the update file from the chat and choose it here.'], ['השווה את הקוד שמופיע לקוד שבשיחה. רק אם הם זהים, אשר.', 'Compare the code shown with the one in the chat. Only if they are identical, approve.']]]
+update: [['עדכון', 'Updating'], [['לוחצים על בדיקת עדכון. אם יש גרסה חדשה, רואים מה השתנה לפני שמתקינים.', 'Press Check for an update. If there is a new version, you see what changed before installing.'], ['בלי אינטרנט במכשיר הזה, מורידים את קובץ העדכון במכשיר אחר ובוחרים אותו ב"עדכון מקובץ".', 'If this device is offline, download the update file on another one and choose it under Update from a file.']]],
+get: [['הורדה', 'Downloads'], [['המכשיר שממנו נכנסת מופיע ראשון.', 'The device you are using comes first.'], ['מתחת לכל כפתור כתוב איך מתקינים.', 'The installation steps are under each button.']]]
 };
 // One line under each kind of question
 window.HOWQ = {

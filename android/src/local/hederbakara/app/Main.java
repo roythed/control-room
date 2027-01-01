@@ -39,14 +39,14 @@ public class Main extends Activity {
     @JavascriptInterface public String read(String p) { try { File f = where(p); return f == null || !f.isFile() ? null : new String(all(new FileInputStream(f)), "UTF-8"); } catch (Exception e) { return null; } }
     @JavascriptInterface public boolean write(String p, String b64) { try { File f = where(p); if (f == null) return false; put(f, Base64.decode(b64, Base64.DEFAULT)); return true; } catch (Exception e) { return false; } }
     @JavascriptInterface public void save(final String name, final String text) {
-      runOnUiThread(new Runnable() { public void run() { try { ask(ok(name) ? name : "progress.json", "application/json", text.getBytes("UTF-8"), false); } catch (Exception e) { say("השמירה נכשלה"); } } });
+      runOnUiThread(new Runnable() { public void run() { try { ask(ok(name) ? name : "progress.json", "application/json", text.getBytes("UTF-8"), false); } catch (Exception e) { say("השמירה נכשלה", "Saving failed"); } } });
     }
   }
-  void say(String s) { Toast.makeText(this, s, Toast.LENGTH_LONG).show(); }
+  void say(String he, String en) { Toast.makeText(this, Locale.getDefault().getLanguage().matches("iw|he") ? he : en, Toast.LENGTH_LONG).show(); }
   void ask(String name, String type, byte[] b, boolean open) {
     saving = b; openAfter = open;
     Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT); i.addCategory(Intent.CATEGORY_OPENABLE); i.setType(type); i.putExtra(Intent.EXTRA_TITLE, name);
-    try { startActivityForResult(i, SAVE); } catch (Exception e) { say("לא נמצאה אפליקציית קבצים"); }
+    try { startActivityForResult(i, SAVE); } catch (Exception e) { say("לא נמצאה אפליקציית קבצים", "No files app was found"); }
   }
 
   @Override protected void onCreate(Bundle st) {
@@ -66,7 +66,7 @@ public class Main extends Activity {
         catch (IOException e) { return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", h, new ByteArrayInputStream(new byte[0])); }
       }
       @Override public boolean shouldOverrideUrlLoading(WebView w, String url) {
-        if (url.equals(ORIGIN + "manual.pdf")) { try { ask("control-room-guide.pdf", "application/pdf", page("manual.pdf"), true); } catch (IOException e) { say("המדריך לא נמצא"); } return true; }
+        if (url.equals(ORIGIN + "manual.pdf")) { try { ask("control-room-guide.pdf", "application/pdf", page("manual.pdf"), true); } catch (IOException e) { say("המדריך לא נמצא", "The guide was not found"); } return true; }
         if (url.startsWith(ORIGIN)) return false;
         if (url.startsWith("https://")) try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception e) { }
         return true;
@@ -75,7 +75,7 @@ public class Main extends Activity {
     web.setWebChromeClient(new WebChromeClient() {
       @Override public boolean onShowFileChooser(WebView w, ValueCallback<Uri[]> cb, FileChooserParams p) {
         if (picking != null) picking.onReceiveValue(null); picking = cb; Intent i = new Intent(Intent.ACTION_GET_CONTENT); i.addCategory(Intent.CATEGORY_OPENABLE); i.setType("*/*");
-        try { startActivityForResult(i, PICK); return true; } catch (Exception e) { picking = null; say("לא נמצאה אפליקציית קבצים"); return false; }
+        try { startActivityForResult(i, PICK); return true; } catch (Exception e) { picking = null; say("לא נמצאה אפליקציית קבצים", "No files app was found"); return false; }
       }
     });
     if (st == null || web.restoreState(st) == null) web.loadUrl(ORIGIN + "index.html");
@@ -85,7 +85,7 @@ public class Main extends Activity {
     Uri u = r == RESULT_OK && i != null ? i.getData() : null;
     if (q == PICK && picking != null) { picking.onReceiveValue(u == null ? null : new Uri[]{u}); picking = null; }
     if (q == SAVE && saving != null) {
-      if (u != null) try { OutputStream o = getContentResolver().openOutputStream(u); try { o.write(saving); } finally { o.close(); } say("הקובץ נשמר"); if (openAfter) startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(u, "application/pdf").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)); } catch (Exception e) { if (!openAfter) say("השמירה נכשלה"); }
+      if (u != null) try { OutputStream o = getContentResolver().openOutputStream(u); try { o.write(saving); } finally { o.close(); } say("הקובץ נשמר", "The file was saved"); if (openAfter) startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(u, "application/pdf").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)); } catch (Exception e) { if (!openAfter) say("השמירה נכשלה", "Saving failed"); }
       saving = null;
     }
   }

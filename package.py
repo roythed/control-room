@@ -3,7 +3,7 @@ import base64,re,zipfile,os,json,hashlib,subprocess
 r=lambda f:open('site/'+f,encoding='utf8').read()
 APP=json.loads(subprocess.check_output(['node','-e',"global.self={};require('./site/version.js');console.log(JSON.stringify(self.APP))"]))
 files=sorted(os.path.relpath(os.path.join(d,f),'site') for d,_,fs in os.walk('site') for f in fs)
-z=zipfile.ZipFile('Control Room - Browser.zip','w',zipfile.ZIP_DEFLATED);z.write('README.txt');z.write('supabase.sql','server/supabase.sql');z.write('site/manual.pdf','Control Room - Guide (Hebrew).pdf');z.write('site/en/manual.pdf','Control Room - Guide.pdf')
+z=zipfile.ZipFile('Control Room - Browser.zip','w',zipfile.ZIP_DEFLATED);z.write('README.txt');z.write('README (English).txt');z.write('supabase.sql','server/supabase.sql');z.write('site/manual.pdf','Control Room - Guide (Hebrew).pdf');z.write('site/en/manual.pdf','Control Room - Guide.pdf')
 for f in files:z.write('site/'+f,'Control Room/'+f)
 z.writestr('Control Room/data/progress.css',':root{--kav:""}\n');z.close()
 y=zipfile.ZipFile('Control Room - iPhone.zip','w',zipfile.ZIP_DEFLATED)

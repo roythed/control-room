@@ -6,7 +6,7 @@
 
 An offline, bilingual (Hebrew and English) learning app for entry-level **NOC**, **SOC** and **penetration testing** roles. It combines lessons, a knowledge base and hands-on practice, and everything runs on the device.
 
-**[Open the app](https://roythed.github.io/control-room/)** · **[Download](#install)**
+**[Open the app](https://roythed.github.io/control-room/)** · **[Download](https://roythed.github.io/control-room/#get)**
 
 | Home | Lab | Knowledge base |
 |---|---|---|
@@ -22,20 +22,24 @@ An offline, bilingual (Hebrew and English) learning app for entry-level **NOC**,
 
 ## Install
 
-| System | How |
+Every installer is on the **[download page](https://roythed.github.io/control-room/#get)** inside the app, with the installation steps under each button.
+
+| System | What you get |
 |---|---|
+| Windows | ZIP with Control Room.exe |
+| Mac (Apple or Intel processor) | ZIP with the app |
 | Android | [Control-Room.apk](https://roythed.github.io/control-room/downloads/Control-Room.apk) |
 | iPhone and iPad | Open [the app](https://roythed.github.io/control-room/) in Safari, then Share, Add to Home Screen |
-| Any computer, no install | [Open the app](https://roythed.github.io/control-room/), or [Control-Room-Browser.zip](https://roythed.github.io/control-room/downloads/Control-Room-Browser.zip) to keep a local copy |
-| Windows and Mac apps | Built with `build_all.sh`, see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) |
+| Browser | [Open the app](https://roythed.github.io/control-room/), or download [a local copy](https://roythed.github.io/control-room/downloads/Control-Room-Browser.zip) |
 
-The [signed update file](https://roythed.github.io/control-room/downloads/update.json) is for installed copies. User guide: [English](site/en/manual.pdf), [Hebrew](site/manual.pdf).
+The Windows and Mac builds are not signed with a paid developer certificate, so the system shows a warning on first launch. After installation the app updates from its site. Fingerprint of the update file, version 41: `1605-EDAD-63E2-5EF1`. User guide: [English](site/en/manual.pdf), [Hebrew](site/manual.pdf).
 
 ## Security and privacy
 
 - Progress stays on the device, encrypted with AES-256-GCM and a key derived from your password. There is no analytics or tracking.
 - Updates are signed with ECDSA P-256. The app refuses a file whose signature does not match.
-- A strict Content Security Policy blocks network access except to servers you turned on yourself.
+- Installed copies check the app's own site once a day for a new version. The check sends nothing about you and can be turned off.
+- A strict Content Security Policy blocks network access except to the app's own site and servers you turned on yourself.
 
 Details and how to report a problem: [SECURITY.md](SECURITY.md).
 
@@ -49,7 +53,7 @@ cd control-room
 python3 -m http.server -d site 8000   # http://localhost:8000
 ```
 
-Structure, translation, tests and packaging: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). Version history (Hebrew): [CHANGELOG.md](CHANGELOG.md).
+Structure, translation, tests and packaging: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). Version history: [CHANGELOG.md](CHANGELOG.md).
 
 ## Responsible use
 

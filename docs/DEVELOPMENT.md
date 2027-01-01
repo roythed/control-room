@@ -1,5 +1,7 @@
 # Development
 
+**English** · [עברית](DEVELOPMENT.he.md)
+
 ## Structure
 
 | Path | Contents |

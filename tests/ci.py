@@ -23,4 +23,5 @@ if not os.path.exists('Control Room - Update.json'):print('SKIP  security: no si
 else:c,o=sh(sys.executable,'tests/test_sec.py');step('security',c==0 and not re.search(r'^(FAIL|BAD)',o,re.M),o)
 c,o=sh(sys.executable,'tests/test_outs.py');step('command outputs and layout',c==0 and o.count('contradicting []')==2 and o.count('covered 0')==2 and o.count('errors []')==2,o)
 c,o=sh(sys.executable,'tests/test_twins.py','2');step('no repeated points in a round',c==0 and o.count('errors []')==2 and not re.search(r'\w\+\w+\.[A-Z]?\w',o),o)
+c,o=sh(sys.executable,'tests/test_web.py');step('site: language, downloads, daily check, feedback',c==0 and o.count(' OK ')==4 and 'FAIL' not in o and o.count('W.zip True')==2 and o.count('errors []')==2 and 'daily off []' in o and 'Version 99' in o,o)
 sys.exit(1 if bad else 0)

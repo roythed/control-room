@@ -1,346 +1,219 @@
-## גרסה 40, 31.12.2026
+# Changelog
 
-- תוקן: באותו סבב הופיעו כמה שאלות שבודקות אותו דבר, למשל "פרטית או ציבורית" כשאלות בחירה ואחר כך כמיון. עכשיו כל נקודה נבדקת פעם אחת בסבב, בתרגול לפי פרק, בשאלוני הסיום, בחזרה היומית ובמבחנים
-- גם בסבב הבא מוצגים קודם נושאים שלא נשאלו לאחרונה
-- תוקנו שגיאות הקלדה בחולשת SQL Injection ובמדריך של hashcat
-- 28 שאלות חדשות, בעיקר בפרקים שהיו בהם מעט: AI באבטחה, רגולציה, פורטים ומונחי Web
-- קבוצות השאלות נמצאות ב-`SAME` (`site/app.js`). שאלה חדשה שבודקת נקודה קיימת מצטרפת לקבוצה שלה. בדיקה: `test_twins.py`.
+**English** · [עברית](CHANGELOG.he.md)
 
-## גרסה 39, 31.12.2026
+Every version, newest first. The Hebrew file also names the exact places in the code.
 
-- תוקן: פלטים של פקודות שסתרו את ההסבר בתרגילי התפעול. למשל ipconfig /renew שהציג failed. לכל תרגיל יש עכשיו פלט שמתאים לסיפור שלו
-- תרגיל המסכה השגויה: קודם מחזירים את הכרטיס ל-DHCP עם netsh, ואז מוודאים את הכתובת
-- לעוד פקודות יש עכשיו כפתור "להריץ ולראות פלט"
-- תוקן: חץ הפתיחה כיסה טקסט בכותרות נפתחות
-- הפלטים ב-`CLI.OUT` (`site/cli.js`). בדיקה: `test_outs.py`.
+## Version 41, 1 January 2027
 
-## גרסה 38, 31.12.2026
+- The app opens in Hebrew on a Hebrew device or browser, and in English on every other. Your own choice is kept
+- A download page for every platform: Windows, Mac, Android, iPhone and browser
+- Updates come straight from the app's site, with a daily check that can be turned off. Every update is still signed and verified
+- A picture and a description appear when you share the link to the app
+- The project documents, the license, the version history and the messages of the Android app are now in both languages
+- A feedback screen that reaches only the creator of the app, with a type: something broken, wrong content, something unclear and more
+- Fixed: in English, a general error message appeared instead of the exact reason
+- The terms of use explain the daily check, so the app asks you to accept them again
 
-- פרק חדש: AI באבטחה. איך מודל שפה עובד מבחינת אבטחה, הזרקת הנחיה, סמכות עודפת, שימוש זהיר בעבודה, וחקירה של תקיפה שבוצעה באמצעות AI
-- 20 מדריכי עומק חדשים: רשתות (DNS, DHCP, ARP, TCP/IP, ניתוב, VLAN, NAT, תתי-רשתות), NOC (SNMP, התראות, זמינות), SOC (SIEM, ניתוח יומנים, כללי זיהוי, EDR, תגובה לאירוע, Kill Chain, ATT&CK) ו-AI
-- 10 חולשות חדשות, כולל פירות נמוכים: Path Traversal, File Inclusion, העלאת קבצים, Open Redirect, Clickjacking, LDAP ו-NoSQL Injection, דליפת מידע, CORS והגבלת קצב. בסך הכול 34
-- 34 הדמיות חדשות. עכשיו לכל חולשה יש הדמיה, וגם לסריקת Nmap, ל-VLAN, לניתוב, ל-EDR, לתגובה לאירוע ולחקירת תקיפת AI
-- 15 חלקי לימוד חדשים בפרקים קיימים, שמגבים את המאמרים והכלים. בסוף כל פרק מופיעות כל ההדמיות שלו
-- 41 שאלות חדשות. בגרסה 37 נוספו 109, ולא 73 כפי שנכתב
-- תוקן: חזרה יומית חזרה על אותן שאלות (`quiz(due)` ללא השלמה). נוסף `P.rq` במקום `RECENTQ`, ובדיקה `test_repeat.py` על האפליקציה עצמה.
-- 58 שאלות עם מסיחים חדשים.
-- תוקן: `connect-src` חסם את `api.anthropic.com` מאז גרסה 28. `guard.js` פותח אותו רק כשהאפשרות פעילה.
-- תוקן: כותרות משנה בעברית במאמרי חולשות באנגלית, הודעות שנחתכו בהדמיות, ומספרי OWASP LLM לפי רשימת 2025
-- מפתח החתימה של העדכונים לא נכלל יותר ב-Source.zip.
-- התוכן נוסף דרך `edit/v38/merge.js`, תסריט חד-פעמי. לא להריץ שוב.
+## Version 40, 31 December 2026
 
-## גרסה 37, 31.12.2026
+- Fixed: one round could hold several questions that check the same thing, such as "private or public" as multiple choice and then as sorting. Each point is now checked once per round
+- The next round starts with topics that were not asked recently
+- 28 new questions, mostly in AI security, regulation, ports and web terms
+- Fixed typos in SQL Injection and in the hashcat guide
 
-### נוסף (הרחבת מאגר השאלות)
-- 109 שאלות חדשות (תוקן; נכתב בטעות 73) במאגר (`bank/*.txt`): רב-ברירה, נכון/לא-נכון, קטגוריות ושאלות פתוחות. דגש: 24 החולשות (כולל 3 חולשות AI), 9 מדריכי הכלים, והפרקים הדלים. ptmap: 17←42, pttools: 11←25. מאגר השאלות המפורשות: 435←544. כל 410 המחרוזות החדשות תורגמו לאנגלית.
+## Version 39, 31 December 2026
 
-## גרסה 36, 31.12.2026
+- Fixed: command outputs that contradicted the explanation in the operations exercises, such as `ipconfig /renew` showing "failed"
+- The wrong-mask exercise first returns the adapter to DHCP with `netsh`, then verifies the address
+- More commands have a "Run and see output" button
+- Fixed: the open arrow covered text in expandable headings
 
-### תוקן (גיוון שאלות חזרה)
-- לחיצה על "סבב נוסף, שאלות אחרות" החזירה לעיתים אותן שאלות: שאלות שהגיע זמנן (spaced repetition) עלו תמיד ראשונות, ולא נשמר מה כבר הוצג בסשן. נוסף `RECENTQ` (זיכרון-סשן, עד 80) ש-`quiz` ו-`chapterSet` מדירים לפיו שאלות שהוצגו לאחרונה. נבדק: 0 חפיפה בין סבבים רצופים במאגר גדול.
+## Version 38, 31 December 2026
 
-## גרסה 35, 31.12.2026
+- New chapter: AI in security. How a language model works from a security point of view, prompt injection, excessive agency, careful use at work, and investigating an attack carried out with AI
+- 20 new in-depth guides: networking (DNS, DHCP, ARP, TCP/IP, routing, VLAN, NAT, subnets), NOC (SNMP, alerts, availability), SOC (SIEM, log analysis, detection rules, EDR, incident response, Kill Chain, ATT&CK) and AI
+- 10 new vulnerabilities, low-hanging fruit included: Path Traversal, File Inclusion, file upload, Open Redirect, Clickjacking, LDAP and NoSQL Injection, information leakage, CORS and rate limiting. 34 in total
+- 34 new demos. Every vulnerability now has one
+- 15 new lesson parts that back the articles and tools
+- 41 new questions, and 58 questions with better wrong answers
+- Fixed: the daily review repeated the same questions
+- Fixed: "Expand with Claude" had been blocked since version 28
+- Fixed: Hebrew subheadings in English vulnerability articles, messages cut off in demos, and OWASP LLM numbers (2025 list)
 
-### נוסף (מדריכי כלים מקצועיים)
-- 9 מדריכי כלים מלאים דו-לשוניים (`site/guides.js`), בתבנית מדריך ה-SQL: Nmap, Wireshark, Burp Suite, SolarWinds, Elastic/ELK, Splunk, Metasploit, BloodHound, hashcat. כל מדריך: רקע ולמה קיים, מודל מושגים, תחביר ודגלים עיקריים, דוגמאות עם הסבר ההבדלים, שימוש יומיומי לפי תפקיד (NOC/SOC/PT), קישורים חיצוניים לגיטימיים, ואינדקס פריטים קשורים. כלים התקפיים (Metasploit/hashcat/Burp) — תוכן חינוכי בלבד, ללא פרטי ניצול, עם אזהרת הרשאה.
-### תוקן
-- סינון טבלאות (`#rq`) לא עבד במובייל: מאפיין `hidden` נדרס ע"י `display:block` ב-media query. נוסף כלל CSS. כעת הסינון עובד בטבלת הפורטים ובטבלת 24 החולשות.
+## Version 37, 31 December 2026
 
-## גרסה 34, 31.12.2026
+- 109 new questions, mostly on vulnerabilities, tools and short chapters
 
-### נוסף (הדמיות אינטראקטיביות לחולשות)
-- 11 הדמיות שלב-אחר-שלב (`site/extra.js`, נגן 3 שחקנים): Command Injection, XSS, IDOR, CSRF, SSRF, XXE, Broken Access Control, SSTI, Prompt Injection, Insecure LLM Output Handling, Excessive Agency. כל הדמיה: קלט תמים ← קלט זדוני ← השפעה ← תיקון. שדה `demo` בכל חולשה + כפתור "להפעיל את ההדמיה" במאמר. SIMCH עודכן. 139 מחרוזות תורגמו לאנגלית. סה"כ 24 הדמיות באפליקציה.
+## Version 36, 31 December 2026
 
-## גרסה 33, 31.12.2026
+- Fixed: "Another round, different questions" sometimes returned the same questions
 
-### נוסף (חולשות AI/LLM)
-- 3 מאמרי חולשה חדשים (`site/vulns.js`) לפי OWASP LLM Top 10: Prompt Injection (ישירה/עקיפה/דליפת הנחיית מערכת), Insecure LLM Output Handling, Excessive Agency. 3 שורות תואמות ב-`D.vulns` (data.js). כעת 24 חולשות בטבלה, כולן מקושרות ומאונדקסות.
+## Version 35, 31 December 2026
 
-## גרסה 32, 31.12.2026
+- 9 full tool guides: Nmap, Wireshark, Burp Suite, SolarWinds, Elastic, Splunk, Metasploit, BloodHound and hashcat
+- Fixed: filtering tables did not work on phones
 
-### נוסף (העמקת כל החולשות)
-- **20 מאמרי חולשה חדשים** (`site/vulns.js`): כל 21 שורות טבלת הסיווג (`D.vulns`) הן כעת מאמרים מלאים במבנה ה-SQLi (sev/owasp/cwe/tag/what/why/sub/how/tools/check/detect/ex/fix), דו-לשוני inline. הגנתי בלבד.
-- `vlnk` מקשר אוטומטית את כל 21 השמות בטבלה למאמרים, וכולם באינדקס החיפוש (מ-v31).
+## Version 34, 31 December 2026
 
-# יומן שינויים (Changelog)
+- 11 step-by-step vulnerability demos: harmless input, malicious input, impact and fix
 
-כל גרסה מתועדת כאן: מה נוסף, מה תוקן ואיפה זה בקוד. הגרסה החדשה למעלה.
-הרשימות של גרסאות 4 עד 12 הן הרשימות שהוצגו באפליקציה באותה גרסה. על גרסאות 1 עד 3 נשמר תיאור כללי בלבד.
+## Version 33, 31 December 2026
 
-## גרסה 31, 31.12.2026
+- 3 AI vulnerabilities, following the OWASP LLM Top 10: Prompt Injection, Insecure LLM Output Handling and Excessive Agency
 
-### שונה (חיפוש על כל ערכי מאגר הידע)
-- **`kbIdx()`** (`site/app.js`): האינדקס הורחב מ-`d_`/`u_` בלבד ל-`d_|u_|g_|vn_|r_` — כלומר מאנדקס גם מדריכים (guide), מאמרי חולשות (vuln) וטבלאות עזר (ref), עם חילוץ טקסט לכל סוג וקישור `kb-i-<id>`. כל פריט נושא את ה-`kind` שלו.
-- **`search.js`**: `add(d.kind || 'kb', …)` — כל פריט KB נכנס לאינדקס עם הסוג האמיתי שלו (לא 'kb' גורף).
-- **SKN/SKI/sPath/SKORD/MACRO** עודכנו לכלול guide/vuln/ref, כך שהם מופיעים כתת-כותרות תחת "ניהול הידע" בקיבוץ-העל. `sPath` קיבל fallback לסוגים ללא אייקון ייעודי.
+## Version 32, 31 December 2026
 
-## גרסה 30, 31.12.2026
+- 20 new full vulnerability articles. Every row of the classification table opens one
 
-### שונה
-- **קיבוץ-על בחיפוש** (`searchPage`/`draw`, `.srmacro`/`.srmh` ב-`site/style.css`): התוצאות מחולקות לשלוש קטגוריות-על גדולות — ניהול הידע (term/kb/cmd/sys), לומדות (learn), תרגול (ops/lab/see) — כל אחת בכותרת צבעונית בולטת, מסודרות לפי הרלוונטיות. בתוך קטגוריה רב-סוגית יש תת-כותרות עדינות לפי סוג.
-- **אריחי לוח המחוונים ב-KB** (`home()` ב-`KBUI`): האריחים הם עכשיו קישורים — מאמרים→`#kb-all`, ושאר הסוגים→`#kb-k-<kind>`. נוסף מסלול `allItems()`.
-- **ניווט א-ב ברשימות** (`list()` ב-`KBUI`, `.azbar`/`.azb`): במיון אלפביתי מרונדרים כל הפריטים ומוצג סרגל אותיות; לחיצה על אות קופצת לפריט הראשון שמתחיל בה (לפי אינדקס ב-V, גלילה חלקה).
+## Version 31, 31 December 2026
 
-## גרסה 29, 31.12.2026
+- Search covers every entry of the knowledge base: guides, vulnerabilities and reference tables
 
-### שונה (מצב Claude — יזום, לא אוטומטי)
-- הוסרה ההתערבות האוטומטית בחיפוש (ב-`searchPage`/`draw`): שאלות חיפוש רגילות נשארות אופליין לגמרי.
-- נוסף כפתור **"הרחבה מ-Claude על הנושא הזה"** בתחתית כל עמוד מאמר ב-KB (ב-render המאמר), מוצג רק כש-`aiOn()`. בלחיצה — `aiAsk` עם כותרת הנושא + תוכן המאמר כהקשר, ומבקש העמקה (הסבר, דוגמאות, הקשר). תשובה מתויגת "מקוון" + נפילה חיננית בשגיאה.
-- `.aimore9` ב-`site/style.css`.
+## Version 30, 31 December 2026
 
-## גרסה 28, 31.12.2026
+- Search results are split into knowledge base, lessons and practice
+- The tiles on the knowledge base home page open lists, with A to Z navigation
 
-### נוסף (מצב Claude מקוון — אופציונלי, כבוי כברירת מחדל)
-- **קוד** (`aiCfg`/`aiOn`/`aiAsk`/`aiFmt` ב-`site/app.js`): קריאה ישירה מהדפדפן ל-`api.anthropic.com/v1/messages` עם `anthropic-dangerous-direct-browser-access`, מפתח המשתמש מ-`localStorage['kav.ai']`, דגם ברירת מחדל `claude-haiku-5-5`, timeout 30ש', וטיפול בשגיאות (401/429/רשת) עם הודעות ברורות.
-- **הגדרות** (`settings()`): מקטע "חיבור ל-Claude" עם מתג הפעלה, שדה מפתח (password), שדה דגם, קופסת אזהרות, אישור `ok9` לפני הפעלה, וקישור ל-console.anthropic.com. אינו מבקש סיסמה/התחברות לחשבון.
-- **חיפוש** (`searchPage`/`draw`): כשהמצב דלוק ויש שאלה חופשית — תשובת Claude מופיעה מעל תוצאות החיפוש (מתויגת "מקוון"), מבוססת על הקשר מהתוצאות האופליין, עם נפילה חיננית לאופליין בכל שגיאה. מגודר ב-`aiOn()` כך שבכבוי אין שום שינוי.
-- `.ai9`/`.ai9a`/`.aitag`/`.danger9` ב-`site/style.css`.
+## Version 29, 31 December 2026
 
-## גרסה 27, 30.12.2026
+- Claude mode works only when you press "Expand with Claude" in an article. Ordinary search stays fully offline
 
-### שונה (בדיקת שאלות פתוחות — סמנטית יותר)
-- **בודק חופשי** (`gradeFree`/`keyUnits`/`bare9` ב-`site/app.js`): מפרק את תשובת-הדוגמה למונחי-מפתח עם מילים נרדפות (דרך `SEARCH.units`), ומודד כמה מהם כוסו בתשובת הלומד — סלחני לניסוח, לא רק מילות-מפתח קשיחות. משולב במסלול השאלה הפתוחה ב-`ask()`: מתקבל אם `judge` (מילות-מפתח) או `gradeFree` (סמנטי) מזהים כיסוי. תשובת-הדוגמה תמיד מוצגת, וכפתור "התשובה שלי נכונה" נשאר.
-- מגבלה מתועדת: הבדיקה אופליין ומבוססת על גרף המילים הנרדפות של האפליקציה, אינה LLM.
+## Version 28, 31 December 2026
 
-## גרסה 26, 30.12.2026
+- Optional online Claude mode, off by default, with your own API key. The app never asks for an account password
 
-### שונה
-- **קיבוץ תוצאות חיפוש** (`searchPage`/`draw` ב-`site/app.js`, `.srg`/`.srgh` ב-`site/style.css`): במצב "הכול" התוצאות מוצגות בקבוצות לפי סוג (פרקים, מושגים, נהלים, פקודות, מערכות, תקלות, איורים) עם כותרת ומונה, במקום רשימה שטוחה מעורבבת. תוקן מיפוי `data-r` לקריאה מהתכונה (לא ממיקום ב-DOM) כדי שהניווט יישאר נכון אחרי הקיבוץ.
-- **מדריך SQL** (`site/guides.js`): נוספו אופרטורים (`=`,`LIKE`,`IN`,`AND`/`OR`...), כללי תחביר, וקטע `learn` עם קישורים חיצוניים לגיטימיים (`lay.guide` מרנדר אותם עם אזהרת `data-ext`).
-- **מצב "תן לי לנחש"** בהדמיות (`simulate` ב-`site/app.js`): תווית הכפתור משתנה ל"לנחש את השלב הבא", נוספה שורת הנחיה, ושאלת הניחוש מסבירה מה לעשות.
+## Version 27, 30 December 2026
 
-## גרסה 25, 30.12.2026
+- Open answers are checked by meaning, with synonyms, not only by keywords. The check is offline and is not a language model
 
-### נוסף (מדריכי כלים — שכבת לימוד מהיסוד)
-- **סוג KB חדש `guide`** (`site/guides.js`, `window.GUIDES`; renderer `lay.guide` ב-`site/app.js`; `.g9*` ב-`site/style.css`): לכל כלי/טכנולוגיה מדריך מלא בתבנית קבועה — רקע (למה זה קיים), מודל מנטלי, תחביר בסיסי (חלק-חלק), דוגמאות שכל אחת עם "מה היא עושה" + "ההבדל / מתי משתמשים", שימוש יומיומי לפי תפקיד (NOC/SOC/PT), הדמיה אינטראקטיבית, ואינדקס היררכי של פריטים קשורים. ‏**SQL** הוא המדריך הראשון (תבנית לבדיקה).
-- המדריך משולב בנספח לומדת ptmap ובתיקיית `tool-ref`.
+## Version 26, 30 December 2026
 
-### שונה (אודות + תנאי שימוש)
-- **מקטע "אודות"** (`settings()` ב-`site/app.js`): נוספו דגמים (Claude Opus), איך נבנתה, פלטפורמה, פרטיות ושפות.
-- **תנאי השימוש** (`EULA()` ב-`site/app.js`): נוספו פסקת יוצר/איך-נבנה/דגמים, ופרקי פרטיות ונתונים, קניין רוחני, הגבלת אחריות, עדכונים ושלמות, ושינוי התנאים.
+- Search results grouped by type
+- More operators, syntax rules and external links in the SQL guide
+- Clearer instructions in "Let me guess" mode in the demos
 
-## גרסה 24, 30.12.2026
+## Version 25, 30 December 2026
 
-### נוסף (קישורים חיצוניים שימושיים)
-- **מאגר קישורים מרוכז** (`site/links.js`, `window.LINKS`; סוג KB חדש `links` ב-`site/kb.js`; renderer `lay.links` ב-`site/app.js`; מסמך בתיקיית `tool-ref`): כ-43 מקורות וכלים מוכרים בתעשייה — VirusTotal, Shodan, Exploit-DB, CVE/NVD, MITRE ATT&CK, CISA ועוד — מסווגים לשמונה קטגוריות (מודיעין, חולשות, מסגרות עבודה, זיהוי, עדכונים ותיקונים, רשת, לימוד, מקורות מידע). כל קישור מתויג לפי תחום (בסיס/NOC/SOC/PT).
-- **קישורים בתוך הלומדות** (`learn()` ב-`site/app.js`, מקטע `ulnk`): לקראת סוף כל פרק, לפני נספח פרטי הידע, מופיעים הקישורים השימושיים המסוננים לפי תחום הפרק.
-- כל יציאה לאתר חיצוני עוברת דרך אזהרת האבטחה (`ok9`, `a[data-ext]`) שנוספה בגרסה 23.
+- A new kind of article: the tool guide, with background, a mental model, syntax, examples and everyday use. SQL was the first
+- "About" and the terms of use were expanded: creator, how the app was built, privacy, intellectual property and liability
 
-### תוקן
-- ניגודיות תגית הקטגוריה "קישורים" (`.kbt.k-links` → רקע `#166079` ב-`site/style.css`) כדי לעמוד בסף WCAG.
+## Version 24, 30 December 2026
 
-## גרסה 23, 30.12.2026
+- About 43 useful external sources and tools, sorted into eight categories and linked from the lessons
+- Fixed: contrast of the links label
 
-### נוסף (הקשחת אבטחה)
-- **חתימה א-סימטרית על עדכונים** (ECDSA P-256; `PUBKEY`/`U.verifySig` ב-`site/update.js`, חתימה ב-`package.py` עם `keys/update_priv.pem`): `U.read` דוחה כל קובץ עדכון שאינו חתום על ידי המקור המהימן לפני טעינת קבצים כלשהם. המפתח הפרטי לעולם אינו נארז בחבילות למשתמש.
-- **כתב ויתור בכניסה ראשונה** (`agreement()`/`EULA()` ב-`site/app.js`, `.eula9`/`.ag9l` ב-`site/style.css`): יש לאשר תנאי שימוש (לימודי בלבד, על אחריות המשתמש, שימוש חוקי, אחריות לקישורים חיצוניים) לפני השימוש; קריאה חוזרת דרך "אודות".
-- **אזהרות לפני פעולות חושפות** (`ok9()`): לפני יציאה לאתר חיצוני, התקנת עדכון וטעינת קובץ התקדמות.
-- **הצפנה/חתימה על קובץ נתוני המשתמש** והחלת סניטיזציה בכל גבולות הכניסה (`blank()` על ייבוא, סנכרון, פרופיל וטעינה): קובץ לא מזוהה/לא חתום נדחה ואינו מורץ.
+## Version 23, 30 December 2026
 
-### תוקן
-- סדר הופעה של מודל ההסכמה מול הסיור (הסיור מוצג רק לאחר אישור התנאים).
+- Updates are signed with ECDSA P-256, and an unsigned file is refused
+- Terms of use on first launch
+- Warnings before leaving for an external site, installing an update or loading a progress file
+- The progress file is verified, and an unknown file is refused
 
-## גרסה 22, 30.12.2026
+## Version 22, 30 December 2026
 
-### שונה
-- המשך והטמעה של תבנית העמקת החולשות מגרסה 21 (SQL Injection): חידוד נוסח, תיקון כותרת כפולה (`t: v.name`), והסרת תווית OWASP כפולה בטבלת הסיווג.
+- Wording and a duplicate heading fixed in the SQL Injection article
 
-## גרסה 21, 30.12.2026
+## Version 21, 30 December 2026
 
-### נוסף (תבנית ראשונה להעמקת חולשות, לבדיקה)
-- **מאמר חולשה מלא** (`site/vulns.js`, `window.VULNS`; סוג KB חדש `vuln` ב-`site/kb.js`; renderer `lay.vuln` ב-`site/app.js`): SQL Injection הורחבה למאמר עם חוצצים מתויגים — מה זה, סוגי תתי-חולשות (In-band/Blind/OOB), איך מנצלים (ברמת מנגנון), כלים, מה בודקים, זיהוי בצד המגן, דוגמה ותיקון. דו-לשוני inline.
-- **הדמיה אינטראקטיבית** (`site/extra.js` sim `sqli`, מופה ב-`SIMCH`/`SIMOF`): נגן שלבים עם שלושה שחקנים (משתמש, אפליקציה, מסד נתונים) שמראה קלט תמים מול זדוני ואת התיקון ב-Prepared Statement.
-- **טבלת סיווג עם קישורים** (`cells()` קיבל מפת `lnk`; `r_vulns` מקשר שמות למאמרים): שם חולשה עם מאמר מורחב נפתח בלחיצה.
-- **נספח בלומדה** (`learn()` ב-`site/app.js`): בסוף לומדת Web, אחרי השאלון, קטע "נספח — פרטי ידע מורחבים" שמפנה למאמר החולשה ולאוסף החולשות; כפתור הדמיה נוסף למסך סיום הפרק.
+- The first full vulnerability article, SQL Injection: types, tools, tests, detection, example, fix and an interactive demo
+- Names in the vulnerability table link to articles, and a lesson ends with links to the matching articles
 
-### תוקן
-- בידול חזותי לכרטיסי חולשה (`.k-vuln` אדום ב-`site/style.css`), וטיפול בכותרת ובניגודיות תגית החומרה.
+## Version 20, 30 December 2026
 
-## גרסה 20, 30.12.2026
+- "About" section in the settings
+- Fixed: knowledge base tables on phones are shown as cards
 
-### נוסף
-- **מקטע "אודות" בהגדרות** (`settings()` ב-`site/app.js`, `.about9`/`.meta9` ב-`site/style.css`): תיאור האפליקציה, גרסה ותאריך, יוצר (רועי דגני), במה נבנתה, ונתוני תוכן חיים (פרקים, מונחים, מערכות), עם קישור ל"מה חדש".
+## Version 19, 30 December 2026
 
-### תוקן
-- **טבלאות מאגר הידע במובייל/אנדרואיד** (`@media(max-width:620px)` על `.kbtb` ב-`site/style.css`): טבלאות `cells()` (אוסף חולשות, השוואות, טבלאות עזר) נערמות עכשיו לכרטיסים מתויגים לכל שורה (שם ככותרת, ואז "סוג: …", "השפעה: …", "תיקון: …") במקום גלילה אופקית צפופה. טבלאות הלומדה (`.w3`) כבר התנהגו כך.
+- A knowledge path in every article: topic, tool, field case, decision tree and procedure
+- Article sections became separate labeled blocks
 
-## גרסה 19, 30.12.2026
+## Version 18, 30 December 2026
 
-### נוסף
-- **מסלול ידע בכל מאמר** (`flowOf`/`flowBar` ב-`site/app.js`, `.kbflow`/`.fln` ב-`site/style.css`): שרשרת עוגנים מפורשת לפי זרימה הגיונית — הנושא ← הכלי ← תרחיש בשטח ← עץ החלטה ← נוהל. המסלול נגזר מהתחום של הפריט (`domOf`), הפריט הנוכחי מודגש, ובלחיצה עוברים לכל שאר הפריטים. עובד גם למערכות, טבלאות ועצי החלטה שאינם מקושרים לפרק.
+- The knowledge base home page was rebuilt as a dashboard, and lists are grouped by type with a color for each
 
-### שונה
-- **סעיפי המאמר הפכו ל"חוצצים" מתויגים** (`.kbx`, `.lead9`, `.kbterm`, `.body>h3` ב-`site/style.css`): כל חלק ידע הוא קומפרטמנט נפרד עם תווית-כרטיסייה (pill) ופס צבע בצד, במקום סעיפים עם קו תחתון בלבד. מסמכי faq עטופים גם הם בקומפרטמנט.
+## Version 17, 30 December 2026
 
-## גרסה 18, 30.12.2026
+- The PT knowledge base grew: a collection of 21 vulnerabilities, system cards for BloodHound, Metasploit and Hashcat, and field cases from the defender's side
+- Term definitions no longer give away the answer in a quiz
 
-### שונה (עיצוב מחדש של מאגר הידע)
-- **עמוד הבית של מאגר הידע נבנה מחדש כלוח בקרה 360** (`home()` ב-`site/app.js`): חיפוש בולט, שורת מונים (מאמרים, מערכות, תרחישים, עצי החלטה, טבלאות, פקודות), שורת "התחל כאן" עם פריטים מודגשים מסוגים שונים, רשת תחומים קומפקטית וקיצורים לפי סוג — במקום טור של תיקיות ענקיות. במסך רחב ספריית התיקיות מוצגת בצד (`frame`/`.kbs`).
-- **רשימות המאמרים מקובצות לפי סוג** (`list()` ב-`site/app.js`): כל קבוצה עם כותרת צבעונית וסמל (מערכות, עצי החלטה, חולשות, תרחישים, נהלים, השוואות, שאלות, מושגים), מכסה של 8 לכל קבוצה עם "הצג הכול" — היררכיה במקום רשימה שטוחה.
-- **התוכן המגוון מוצג ראשון**: סדר הקבוצות שם חולשות, תרחישים, נהלים והשוואות למעלה, והמושגים הרבים מתחת.
-- **בידול חזותי לכרטיסים** (`.kbi.k-*` ב-`site/style.css`): פס צבע לכל כרטיס לפי סוגו, וכך קל להבחין בין מערכת, תרחיש, חולשה, נוהל ומושג במבט.
+## Version 16, 30 December 2026
 
-## גרסה 17, 30.12.2026
+- The PT track was rebuilt with seven topics, and infrastructure testing was separated from web testing
+- New: infrastructure and network testing, tools and password attacks, the Cyber Kill Chain, a map of vulnerability types, decision trees and 51 terms
+- The focus is defensive: what it is, how it looks in a log and how to fix it, without working payloads
 
-### נוסף
-- **מאגר הידע של בדיקות החדירה הורחב, בהשראת מערכות ניהול ידע אמיתיות** (ServiceNow, Confluence, KCS): לא רק תיקיות עם מושגים, אלא כרטיסי מערכת, תרחישי שטח, עצי החלטה ואוסף חולשות.
-- **אוסף חולשות** (`edit/pt.js` → `D.vulns`/`D.vhead`, מוצג כ-`ref` ב-`site/app.js`): טבלה של 21 חולשות נפוצות (SQLi, Command Injection, XSS, XXE, SSTI, IDOR, SSRF, CSRF, כשל הצפנה, אימות שבור, Kerberoasting, Pass-the-Hash ועוד) עם הסוג, ההשפעה והתיקון של כל אחת.
-- **כרטיסי מערכת לכלי בדיקה** (`site/ops.js`, `SYS`): BloodHound, Metasploit ו-Hashcat, כל אחד עם המסכים, זרימת העבודה והסימן שהוא משאיר למגן (מצטרפים ל-Burp ו-Nmap הקיימים).
-- **תרחישי שטח מצד המגן** (`site/ops.js`, `OPS.ptinfra`, `OPS.pttools`): ריבוי בקשות כרטיס שמסגיר Kerberoasting (Event 4769, RC4), והתפרצות כשלי התחברות שמבדילה כוח גס מריסוס (Event 4625/4624) — עם שלבים, שאלת תרגול ותשובת מודל.
-- **לוח בקרה בעמוד הבית של מאגר הידע** (`home()` ב-`site/app.js`, `.kbdash` ב-`site/style.css`): מונים (מאמרים, תיקיות, מערכות, תרחישים, עצי החלטה, פקודות), שורת "כדאי להכיר" וחיפוש בראש העמוד.
+## Version 15, 30 December 2026
 
-### שונה
-- **הגדרות מונחים חודדו** כך שלא יגלו את שם המונח במבחן (Enumeration, DCSync, Golden Ticket, Command Injection, Session Fixation, XXE) — שם המונח מוצג ממילא בכרטיס.
+- 362 new wordings for term questions, and 165 multiple-choice questions rewritten so that the question does not reveal the answer
+- Graph questions: every change in the log concerns the same component, so only the time decides
+- Fixed: the Next button was partly hidden behind the shift bar
 
-## גרסה 16, 30.12.2026
+## Version 14, 30 December 2026
 
-### נוסף
-- **מסלול ה-PT נבנה מחדש כמקור נקי אחד** (`edit/pt.js`, מוחלף פנימה ב-`edit/apply.js`): שבע תתי-קטגוריות במקום חמש, בעברית ובאנגלית, עם הפרדה מפורשת בין בדיקת תשתית לבדיקת Web.
-- **פרק בדיקת תשתית ורשת** (`ptinfra`): גילוי ומיפוי עם קריאת פלט סריקה, חולשות שירותים (SMB/RDP/SNMP/Telnet), Active Directory ו-Kerberoasting, הסלמת הרשאות ותנועה רוחבית, כל אחד עם הסימן בלוג מצד המגן.
-- **פרק הכלים ומתקפות סיסמה** (`pttools`): טבלת נוף הכלים (Nmap, Nessus, Burp, Hydra, Responder, BloodHound, Mimikatz, Wireshark) עם מה כל אחד משאיר בלוג; ברוט פורס, ריסוס ו-credential stuffing; rainbow tables, salt, ו-hash מול הצפנה.
-- **שרשרת ההרג (Cyber Kill Chain)** בפרק התהליך (`ptwork`): שבע חוליות, הזדמנות זיהוי לכל אחת, והקשר ל-MITRE ATT&CK.
-- **מפת סוגי חולשות** בפרק החולשות (`ptmap`): הגדרה שגויה, כשל הצפנה, גלישת חוצץ, פגם לוגיקה עסקית, מצב מרוץ, ו-CWE מול CVE.
-- **עצי החלטה** (`site/more.js`, `MORE.flows`: `ptscope`, `ptguess`, `ptlat`), מקושרים מהפרקים בכפתור "עץ החלטה" (`FLOWOF` ב-`site/app.js`) ומופיעים במאגר הידע.
-- **מאמרי מאגר ידע** לתיקיות pt-work, pt-infra ו-pt-tools (`site/kb.js`): נוף הכלים, ניחוש מול ריסוס, hash מול הצפנה, הסלמה מול תנועה רוחבית, קריאת פלט סריקה, שרשרת ההרג ועוד.
-- 51 מונחי PT ושאלות חדשות בכל פרק, בניסוח שלא מגלה את התשובה.
+- Outside the app the name is Control Room. Inside, the name follows the language
 
-### גישה
-- המיקוד הגנתי: מה החולשה או הכלי, מה הסימן בלוג, ומה התיקון, בלי payloads עובדים או שרשראות ניצול מוכנות. מתאים לרמת ראיון ומתחבר ישירות לעבודת NOC/SOC.
+## Version 13, 30 December 2026
 
-### בדיקות
-- `test_words.py` רץ על התוכן החדש: אפס שאלות שמגלות את התשובה בשתי השפות.
+- New: the knowledge base, with folders, templates, favorites, notes, labels and your own articles
+- New: search by meaning, instructions for every screen, and an explanation of every command
+- Going back, including with Android's Back button, no longer resets an exercise
+- All 35 chapters were rebuilt in a fixed teaching structure
+- Updated to NIST SP 800-61 revision 3 and amendment 13 to Israel's Privacy Protection Law
+- Security: a malformed address leads to the home screen, and a new security test was added
 
-## גרסה 15, 30.12.2026
+## Version 12, 30 December 2026
 
-### השתנה
-- **ניסוח שאלות המונחים** (`bank/ask.txt`, נטען דרך `ASK9` ב-`site/app.js`): 362 שאלות חדשות, בעברית ובאנגלית, עם שלוש תשובות שגויות לכל אחת. קודם השאלה ציטטה את ההגדרה, ולפעמים ההגדרה כללה את שם המונח או את התרגום שלו.
-- **165 שאלות בחירה** ב-`bank/*.txt` וב-`legacy_q.js`: נוסחו מחדש שאלות שגילו את התשובה, והוחלפו תשובות שגויות לא סבירות.
-- שאר שאלות המונחים בוחרות תשובות שגויות מאותו פרק (`near9`), ולא מונח שגם הוא יכול להיות נכון (`TW`).
-- כרטיסי החזרה משתמשים באותם ניסוחים. בתרחישים (`site/extra.js`, `site/more.js`) הוחלפו 47 תשובות לא סבירות.
-- שאלות גרף (`site/play.js`): כל השינויים ביומן קשורים לאותו רכיב, ורק השעה מכריעה.
-- שאלות קודי HTTP מציגות מספר בלבד, בלי שם הקוד.
+- Search across all the material, with a jump to the exact line. It understands Hebrew, English, word forms and spelling mistakes
+- The whole app is available in English
 
-### תוקן
-- הכפתור "הלאה" אחרי תשובה הוסתר בחלקו מאחורי פס המשמרת.
+## Version 11, 28 December 2026
 
-### בדיקות
-- `test_words.py`: בודק בשתי השפות שאף שאלה לא מכילה את התשובה, את התרגום שלה או מילה מאותו שורש שלא מופיעה גם בתשובות אחרות.
+- Finished chapters are marked, and you can see how much you have read
+- Step-by-step drawn processes and 40 new moving illustrations
+- Troubleshooting in every chapter, and a simulated terminal: cmd, PowerShell, zsh, Linux and Cisco
+- A command dictionary, a guide to 17 common systems and cards for 75 concepts
 
-## גרסה 14, 30.12.2026
+## Version 10, 27 December 2026
 
-- השם מחוץ לאפליקציה הוא Control Room: שמות הקבצים, הסמל בטלפון ובמחשב, חלון התוכנה וקובץ ההפעלה. בתוך האפליקציה השם נקבע לפי השפה: "חדר בקרה" או "Control Room".
-- המזהים הפנימיים לא השתנו (`local.hederbakara.app`, `heder-bakara`), ותיקיית ההגדרות נשארה באותו שם. לכן העדכון מותקן מעל הגרסה הקודמת וההתקדמות נשמרת.
-- אין שינוי בתוכן הלימוד.
+- Every calculation is explained step by step, and the numbers can be changed
+- Fixed: large numbers were shown backwards
 
-## גרסה 13, 30.12.2026
+## Version 9, 27 December 2026
 
-### נוסף
-- **מאגר ידע** (`site/kb.js`, ו-`KBUI` בתוך `site/app.js`): תיקיות ותתי-תיקיות, 12 תבניות, מועדפים, הערות, תוויות, מאמרים קשורים ומאמרים שהמשתמש כותב. נשמר בשדה `kb` של ההתקדמות.
-- **חיפוש לפי משמעות** (`site/ask.js`): זיהוי כוונה, מילון שפה יומיומית, דירוג קטעים, שאלות המשך ודחיית שאלות שלא קשורות לחומר.
-- **שמירת תרגיל באמצע** (`KEEP`, `stash`, `unstash` ב-`site/app.js`): חזרה אחורה, כולל כפתור Back של אנדרואיד, לא מאפסת תרגיל, מבחן או מאמר בכתיבה.
-- **הוראות הפעלה** לכל מסך ולכל סוג שאלה (`site/how.js`), בעזרה ובמדריך.
-- **הסבר סביבה ופירוק** לכל פקודה (`site/cli.js`).
-- קובץ פרומפט, וקוד המקור עם יומן השינויים הזה.
+- A settings screen, light or dark appearance and a daily goal
+- Clearer charts and fixes for narrow screens
 
-### השתנה
-- כל 35 הפרקים נבנו מחדש לפי מבנה הדרכה קבוע (`edit/struct.js`, `edit/apply.js`): פתיחה, דרישות קדם, מפת שלבים, חלקים קצרים, מונחים במקום הופעתם, חזרה, מקרה מהשטח ושאלון.
-- מקרה מהשטח: הצעד הראשון פתור, ואת הבאים בוחרים.
-- שאלות התאמה: מספר לכל זוג, אפשר לשנות, וכפתור בדיקה.
-- הלשונית "ספרייה" הוחלפה ב"ידע". ההדמיות והאיורים נפתחים ממנה.
-- עודכנו NIST SP 800-61 גרסה 3 ותיקון 13 לחוק הגנת הפרטיות.
+## Version 8, 27 December 2026
 
-### תוקן
-- סימון שגוי של מונחים, למשל "והוסף" שסומן כ-Threshold. נוספו כללי תחיליות והקשר.
-- סימון מונחים: 360 סימונים בעברית נקראו בהקשר שלהם, ותוקנו גם "קטלוג מפורט" (Port), "לשרת כמה קבוצות" (Server), "תהליך קבוע" ו"מישהו תוקף".
-- צד אחורי של כרטיס חזרה שלא היה קריא (התנגשות בשם מחלקה ב-CSS).
-- באנגלית: פנים של דמות הוחלפו באיור כללי, ומשפטים אחרי כותרת התחילו באות קטנה.
-- חיפוש: טעינה אחרי יציאה מהמסך גרמה לשגיאה, ותוצאה בתוך צעד סגור לא נפתחה.
+- Ranks from Trainee to CISO, a trophy cabinet, sounds and an employee badge
 
-### אבטחה
-- כתובת פגומה או כתובת עם שם פנימי של השפה (`__proto__`, `constructor`) הגיעה לקוד, ובמקרה אחד יכלה לשנות אובייקט בסיס. עכשיו היא מובילה למסך הבית.
-- כל תוכן שהמשתמש כותב במאגר הידע נבדק בכל קריאה (`okKb`) ומוצג כטקסט בלבד.
-- `test_sec.py` חדש: הזרקת קוד, כתובות, עדכון מזויף, קובץ פרופיל ששונה ותקשורת החוצה.
+## Version 7, 27 December 2026
 
-## גרסה 12, 30.12.2026
+- Motion, live illustrations and charts, points, levels, trophies and rewards
+- A personal profile. Motion can be turned off
 
-- חיפוש בכל החומר: פרקים, מושגים, פקודות, מערכות, תקלות ותרגול, עם קפיצה לשורה המדויקת
-- החיפוש מבין עברית ואנגלית, צורות שונות של אותה מילה ושגיאות כתיב
-- אפשר להעביר את כל האפליקציה לאנגלית: הממשק, הפרקים, השאלות והמסוף
-- מחליפים שפה בהגדרות או בכפתור EN במסך הבית, וההתקדמות נשארת
+## Version 6, 27 December 2026
 
-## גרסה 11, 28.12.2026
+- All 35 chapters were expanded so that every question is explained in its chapter
+- Terms in every chapter, a breakdown of commands, and a final quiz that decides whether a chapter is complete
 
-- פרק שסיימת מסומן בירוק, וגם רואים כמה קראת ומה נשאר
-- תהליכים מצוירים שאתה מפעיל שלב אחר שלב, ו-40 איורים חדשים שזזים
-- תפעול תקלות בכל פרק: מה שואלים, איזו פקודה, איך קוראים אותה ומה עונים בראיון
-- מסוף מדומה: cmd, PowerShell, zsh, לינוקס ו-Cisco, עם 11 תקלות
-- מילון פקודות ומדריך ל-17 מערכות נפוצות
-- כרטיס היכרות ל-75 מושגים, ומינוח באנגלית ליד העברית
-- שאלות מקרה במקום שאלות עמומות
+## Version 5, 27 December 2026
 
-## גרסה 10, 27.12.2026
+- A real shift: briefing, work, a surprise event and a handover
+- Maya and the team, and ten labs in simulated systems
+- An extra key for the local profile, auto-lock and a fingerprint for every update
+- A dedicated app next to the browser version
 
-- כל חישוב מוסבר עכשיו שלב אחר שלב: מה עושים, התרגיל, ולמה
-- אפשר לשנות את המספרים בכל חישוב ולראות איך התוצאה משתנה
-- תוקן באג שהציג מספרים גדולים הפוך, כמו 8,000
-- גם ההסבר אחרי שאלות חישוב מראה את התרגיל המלא
+## Version 4, 27 December 2026
 
-## גרסה 9, 27.12.2026
+- A personal dashboard, a short tour and a help screen
+- Investigations, conversations with users, and sorting, matching and spotting games
+- 22 new illustrations and a full PDF guide
 
-- מסך הגדרות: צלילים, תצוגה, אנימציות, יעד יומי, פרופיל, שמירה ועדכון במקום אחד
-- הגרפים סודרו: המספרים לא נדרסים, וציון עובר מופיע בירוק
-- כתוב במפורש כמה נקודות חסרות לרמה הבאה ומה תהיה הדרגה
-- מראה בהיר או כהה לבחירתך, ויעד יומי של 5 עד 30 תשובות
-- תיקוני תצוגה במסכים צרים, וסימון של טבלאות ולוגים שנגללים הצידה
+## Versions 1 to 3, 27 December 2026
 
-## גרסה 8, 27.12.2026
-
-- דרגות עם שמות מהתחום, מ-Trainee ועד CISO
-- ארון גביעים: פסל לכל סוג, מדפים, ותאים ריקים שמחכים להתמלא
-- צליל לכל פעולה באפליקציה, עם השתקה, עוצמה ורקע של חדר בקרה
-- תג עובד עם התמונה, המסגרת, הדרגה והצבע שלך
-- כל הפרסים עובדים עם תמונת פרופיל, ואפשר להציג או להסתיר כל חפץ
-
-## גרסה 7, 27.12.2026
-
-- תנועה בכל האפליקציה: מעברים, משוב לתשובות, וכרטיסים שנפתחים חלק
-- איורים חיים, גרפים שאפשר לקרוא בהחלקת אצבע, ותהליכים שמפעילים שלב אחר שלב
-- פתקים שאפשר להזיז, וחדר עם חיים משלו
-- ניקוד, רמות וגביעים: ארד, כסף, זהב ופלטינה, כולל גביעים סודיים
-- פרסים שנפתחים: מסגרות, צבעים וחפצים לחדר
-- פרופיל אישי עם שם ותמונה
-- אפשר לכבות את התנועה, ולהפעיל צלילים
-
-## גרסה 6, 27.12.2026
-
-- כל 35 הפרקים הורחבו, כך שכל שאלה מוסברת בפרק עצמו
-- מונחים מקצועיים בכל פרק, עם תרגום וביאור
-- פירוק של פקודות: Command, Flag, Value, Argument
-- שאלון הסיום קובע אם הפרק הושלם: חמש תשובות נכונות מתוך שש
-- אחרי כל תשובה: שורת הסבר, והפניה לקטע המדויק בפרק
-- באנדרואיד: לחצן החזרה חוזר למסך הקודם, וממסך הבית ממזער
-
-## גרסה 5, 27.12.2026
-
-- משמרת אמיתית: תדריך, לימוד, עבודה במערכת, אירוע שקופץ באמצע, והעברה למשמרת הבאה
-- מאיה והצוות: פרצופים, תגובות, ולוח פתקים שנפתח עם הזמן
-- עשר מעבדות במערכות מדומות: מסוף, מתג, ניטור, SIEM, חומת אש, דואר, וירטואליזציה ו-Active Directory
-- אבטחה: מפתח נוסף לפרופיל המקומי, נעילה אוטומטית, וטביעת אצבע לכל עדכון
-- אפליקציה ייעודית, בלי דפדפן, לצד גרסת הדפדפן
-- ברכות לפי חלוקת היום החדשה
-
-## גרסה 4, 27.12.2026
-
-- לוח בקרה אישי במסך הבית, עם יעד יומי, רצף וגרפים
-- סיור קצר בכניסה הראשונה, ומסך עזרה
-- כל פרק נפתח בסיפור, ונסגר בבדיקת הבנה עם הסבר והפניה לחלק המתאים
-- חקירות, שיחות עם משתמשים ומשחקי מיון, התאמה ואיתור
-- 22 איורים חדשים
-- מדריך מלא ב-PDF
-
-## גרסאות 1 עד 3, 27.12.2026
-
-- הבסיס: חוברת ההכנה לראיונות הפכה לאפליקציה אינטראקטיבית עם 35 פרקים מהבסיס למתקדם.
-- מאגר שאלות נסתר, מבחנים ברמות שונות וחזרה מרווחת.
-- בחירה בין שמירה מקומית מוצפנת לבין שרת עם אימות דו-שלבי.
-- הפרדה בין SOC ל-PT, ועדכון בעזרת קובץ.
+- The first app: 35 chapters, a question bank, exams at several levels and spaced repetition
+- Encrypted local storage, or a server with two-step verification
+- SOC and PT separated, and updates from a file

@@ -7,7 +7,7 @@ try:
   b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
   for kind in ('due','base','pt','ch-ptmap','ch-aisec','ch-reg'):
    g=b.new_context(viewport={'width':412,'height':900}).new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)[:120]))
-   g.add_init_script("window.TESTING=1;localStorage['kav.lang']='he';localStorage['kav.agreed']='2';localStorage['kav.guest']=JSON.stringify({tour:1})")
+   g.add_init_script("window.TESTING=1;localStorage['kav.lang']='he';localStorage['kav.agreed']='3';localStorage['kav.guest']=JSON.stringify({tour:1})")
    g.goto('http://localhost:8971/');g.wait_for_timeout(1000);g.evaluate("location.hash='#practice-%s'"%kind);g.wait_for_timeout(400);R=[]
    for r in range(4):
     ids=[]

@@ -9,7 +9,7 @@ def start(home):
   for _ in range(60):
     try:b=p.chromium.connect_over_cdp('http://127.0.0.1:9333');break
     except Exception:time.sleep(.5)
-  g=b.contexts[0].pages[0];g.er=[];g.on('pageerror',lambda e:g.er.append(str(e)));g.on('console',lambda m:g.er.append(m.text) if m.type=='error' else None);g.wait_for_selector('h1',state='attached',timeout=30000);g.evaluate('window.TESTING=1');g.wait_for_timeout(400);g.evaluate("(()=>{const d=document.querySelector('dialog.eula9');if(d){d.querySelectorAll('input[type=checkbox]').forEach(x=>{if(!x.checked)x.click()});[...d.querySelectorAll('button')].filter(x=>!x.disabled&&/מסכים|אישור|כניסה|ממשיכים|המשך/.test(x.textContent)).pop()?.click()}})()");g.wait_for_timeout(400);print('agreement accepted',not g.evaluate("!!document.querySelector('dialog.eula9')"));return pr,b,g
+  g=b.contexts[0].pages[0];g.er=[];g.on('pageerror',lambda e:g.er.append(str(e)));g.on('console',lambda m:g.er.append(m.text) if m.type=='error' else None);g.wait_for_selector('h1',state='attached',timeout=30000);g.evaluate('window.TESTING=1');g.wait_for_timeout(400);g.evaluate("(()=>{const d=document.querySelector('dialog.eula9');if(d){d.querySelectorAll('input[type=checkbox]').forEach(x=>{if(!x.checked)x.click()});d.querySelector('#agok')?.click()}})()");g.wait_for_timeout(400);print('agreement accepted',not g.evaluate("!!document.querySelector('dialog.eula9')"));return pr,b,g
 def stop(pr,b):
   b.close();subprocess.run(['pkill','-f','out/Control Room-linux']);pr.wait();time.sleep(1)
 with sync_playwright() as p:
@@ -23,7 +23,7 @@ with sync_playwright() as p:
   fin(g,'net');g.wait_for_timeout(1500)
   # update from inside the app
   import base64,hashlib
-  pk=json.load(open('Control Room - Update.json',encoding='utf8'));s=base64.b64decode(pk['files']['version.js']['data']).decode().replace('version: 40','version: 41').encode();pk['files']['version.js']={'sha256':hashlib.sha256(s).hexdigest(),'data':base64.b64encode(s).decode()};pk['version']=41;import sys;sys.path.insert(0,'tests_data');from sign import resign;resign(pk);json.dump(pk,open('/tmp/u7.json','w'))
+  pk=json.load(open('Control Room - Update.json',encoding='utf8'));s=base64.b64decode(pk['files']['version.js']['data']).decode().replace('version: 41','version: 42').encode();pk['files']['version.js']={'sha256':hashlib.sha256(s).hexdigest(),'data':base64.b64encode(s).decode()};pk['version']=42;import sys;sys.path.insert(0,'tests_data');from sign import resign;resign(pk);json.dump(pk,open('/tmp/u7.json','w'))
   go(g,'update');g.set_input_files('#uf','/tmp/u7.json');g.wait_for_selector('#go');g.click('#go');g.wait_for_timeout(5000);print('updated to',g.evaluate('APP.version'));go(g,'account');g.fill('#us','רועי');g.fill('#pw','lamp river stone');g.click('form .btn');g.wait_for_timeout(2000);go(g,'path');print('done',g.evaluate(D),g.er);stop(pr,b)
   # data folder carried to a clean install on another computer
   os.makedirs('/tmp/dk2',exist_ok=True);shutil.rmtree('/tmp/dk2');shutil.copytree(H+'/data','/tmp/dk2/data');pr,b,g=start('/tmp/dk2');ns['notour'](g);go(g,'account');print('second computer:',g.inner_text('h1'),'version',g.evaluate('APP.version'));g.fill('#us','רועי');g.fill('#pw','lamp river stone');g.click('form .btn');g.wait_for_timeout(2000);go(g,'path');print('done',g.evaluate(D))

@@ -8,7 +8,7 @@ try:
   b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
   for lang in ('he','en'):
    g=b.new_context(viewport={'width':412,'height':900}).new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)[:160]))
-   g.add_init_script("window.TESTING=1;localStorage['kav.lang']='%s';localStorage['kav.agreed']='2';localStorage['kav.guest']=JSON.stringify({tour:1})"%lang)
+   g.add_init_script("window.TESTING=1;localStorage['kav.lang']='%s';localStorage['kav.agreed']='3';localStorage['kav.guest']=JSON.stringify({tour:1})"%lang)
    g.goto('http://localhost:8972/');g.wait_for_timeout(1300)
    r=g.evaluate("""async N=>{const out={},wait=()=>new Promise(r=>setTimeout(r,25)),ids=DATA.lines.flatMap(l=>l.c.map(c=>c.id));
     const kinds=[...ids.map(i=>'practice-ch-'+i),...ids.map(i=>'learn-'+i+'-check'),'practice-base','practice-noc','practice-soc','practice-pt','practice-subnet','practice-due','practice-warm',...['all','base','noc','soc','pt'].flatMap(k=>[1,2,3].map(v=>'exam-'+k+'-'+v))];

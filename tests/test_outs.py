@@ -8,7 +8,7 @@ try:
   b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
   for lang in('he','en'):
    g=b.new_context(viewport={'width':360,'height':800}).new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)))
-   g.add_init_script("window.TESTING=1;localStorage['kav.lang']='%s';localStorage['kav.agreed']='2';localStorage['kav.guest']=JSON.stringify({tour:1})"%lang)
+   g.add_init_script("window.TESTING=1;localStorage['kav.lang']='%s';localStorage['kav.agreed']='3';localStorage['kav.guest']=JSON.stringify({tour:1})"%lang)
    g.goto('http://localhost:8982/');g.wait_for_timeout(1000);n=0;ov={};bad=[]
    P=g.evaluate("[...Object.keys(OPS).map(k=>'ops-'+k),...DATA.lines.flatMap(l=>l.c.flatMap(c=>['learn-'+c.id,...c.s.map((_,i)=>'learn-'+c.id+'-'+(i+1))])),...VULNS.map(v=>'kb-i-vn_'+v.id),...GUIDES.map(v=>'kb-i-g_'+v.id),'home','path','practice','kb','kb-all','kb-k-guide','account','search','cmds','kb-f-soc-ai']")
    for h in P:
