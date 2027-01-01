@@ -1,0 +1,52 @@
+{
+ "version": 41,
+ "files": {
+  "windows": {
+   "name": "Control-Room-Windows.zip",
+   "size": 152533532,
+   "sha256": "43f01b7037dca7e647e8199f98bc1c73203aea3ad449d999a6740e8b9b0bfb09",
+   "parts": [
+    "Control-Room-Windows.zip.01",
+    "Control-Room-Windows.zip.02",
+    "Control-Room-Windows.zip.03",
+    "Control-Room-Windows.zip.04"
+   ]
+  },
+  "mac": {
+   "name": "Control-Room-Mac-Apple.zip",
+   "size": 126746967,
+   "sha256": "7009b23b998ed738d22d4298356d2a165b4834e5fb99d727b699d851a9782583",
+   "parts": [
+    "Control-Room-Mac-Apple.zip.01",
+    "Control-Room-Mac-Apple.zip.02",
+    "Control-Room-Mac-Apple.zip.03"
+   ]
+  },
+  "macintel": {
+   "name": "Control-Room-Mac-Intel.zip",
+   "size": 133104102,
+   "sha256": "f35a90c72a49e2d22480ce136caf16a2115ad3554e14a95ce4dd22917b07756a",
+   "parts": [
+    "Control-Room-Mac-Intel.zip.01",
+    "Control-Room-Mac-Intel.zip.02",
+    "Control-Room-Mac-Intel.zip.03"
+   ]
+  },
+  "android": {
+   "name": "Control-Room.apk",
+   "size": 7226872,
+   "sha256": "8e905feb188df3afd02e784ee51209b9864b725af53efe76daeb6c64b3127bc4",
+   "parts": [
+    "Control-Room.apk"
+   ]
+  },
+  "browser": {
+   "name": "Control-Room-Browser.zip",
+   "size": 12966879,
+   "sha256": "216727ccc865aae9cd76d565cbaa9448fc68fd21f8a3da81eedeb799bd00a991",
+   "parts": [
+    "Control-Room-Browser.zip"
+   ]
+  }
+ }
+}
